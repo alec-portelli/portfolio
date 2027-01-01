@@ -1,61 +1,62 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import './App.css';
 
 import Header from './components/header-main';
-import ImageRow from './components/imageRow';
-import TextTypingEffectWithTextsFadeOut from "./components/TextTypingEffectWithTextsFadeOut";
-
-import proj1Tile from "./assets/svg/proj1.svg";
-import proj2Tile from "./assets/svg/proj2.svg";
-import proj3Tile from "./assets/svg/proj3.svg";
-import proj4Tile from "./assets/svg/proj4.svg";
-import proj5Tile from "./assets/svg/proj5.svg";
-import proj6Tile from "./assets/svg/proj6.svg";
-
+import HeroDrone from './components/HeroDrone';
+import ProjectShowcase from './components/ProjectShowcase';
 import Footer from './components/footer';
 
 function App() {
-  const projectRowOne = [
-    { src: proj1Tile, title: 'Aspen', description: 'Combining RL and simulation to train UUVs in digital environments', path: 'aspen' },  
-    { src: proj2Tile, title: 'Trailblazer', description: 'A 3D electronic warfare sandbox', path: 'trailblazer' }, 
-    { src: proj6Tile, title: 'UAV Systems and Control', description: 'Building and controlling a UAV from scratch', path: 'robokin' }, 
-  ];
-
-  const projctRowTwo = [
-    { src: proj3Tile, title: 'AI-SAFARI', description: 'A testbed to evaluate the security of RL algorithms', path: 'safari' },  
-    { src: proj5Tile, title: 'Intro to RL Final Project', description: 'Training multi-agent UAV delivery systems in Unity', path: 'rl' }, 
-    { src: proj4Tile, title: 'AI For Robotics Final Project', description: 'A robot arm controlled by a camera', path: 'ai4robot' }, 
-  ];
+  const [isExploded, setIsExploded] = useState(false);
+  const location = useLocation();
 
   const scrollToProjects = () => {
-    const projectsSection = document.getElementById('projects');
-    if (projectsSection) {
-      projectsSection.scrollIntoView({ behavior: 'smooth' });
+    const el = document.getElementById('projects');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
     }
   };
-  
+
+  useEffect(() => {
+    if (location.hash === '#projects') {
+      const el = document.getElementById('projects');
+      if (el) {
+        el.scrollIntoView({ behavior: 'auto' });
+      }
+    }
+  }, [location.hash]);
+
   return (
     <div className="App">
-      <Header />
-      
-      <div className='text-anim'>
-        <div className='typingEffectStyle'>
-            <TextTypingEffectWithTextsFadeOut />
-          </div>
-          {/* Scroll Button */}
-          <button onClick={scrollToProjects} className="scroll-button">
-            See My Projects
-          </button>
-      </div>
-      
-      {/* Projects Section */}
-      <section id="projects">
-        <div className='projects'>
-          <ImageRow images={projectRowOne} />
-          <ImageRow images={projctRowTwo} />
+      <Header hideBrand={isExploded} />
+
+      <div className={`text-anim ${isExploded ? 'is-exploded' : ''}`}>
+        <div className="hero-side hero-side-left" aria-hidden={!isExploded}>
+          <span className="hero-caption">Alec Portelli</span>
         </div>
-      </section>
-      
+
+        <div className='hero-drone-wrap'>
+          <HeroDrone
+            width={640}
+            height={580}
+            dotSize={2}
+            elevation={35.264}
+            rotationSpeed={9}
+            explodeDurationMs={1400}
+            onExplodeChange={setIsExploded}
+            onDroneClick={scrollToProjects}
+          />
+        </div>
+
+        <div className="hero-side hero-side-right" aria-hidden={!isExploded}>
+          <span className="hero-caption">Engineer @ Arena Physica</span>
+        </div>
+      </div>
+
+      {/* Projects Section */}
+      <ProjectShowcase />
+
       <Footer />
     </div>
   );

@@ -1,51 +1,58 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './footer.css';
 
-import Pdf from '../assets/resume.pdf';
-
 const Footer = () => {
-    function openEmailApplication(emailLink) {
-        var link = document.createElement('a');
-        link.href = emailLink;
-        link.click();
-        }
+  function openEmailApplication(emailLink) {
+    const link = document.createElement('a');
+    link.href = emailLink;
+    link.click();
+  }
 
   return (
-    <footer>
-        <div className="footer-container">
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <div className="footer-top">
+          <div className="footer-cta">
+            <div className="footer-heading">Want to make something?</div>
+            <button
+              type="button"
+              onClick={() => openEmailApplication('mailto:alecportelli@icloud.com')}
+              className="footer-connect-btn"
+            >
+              Contact
+            </button>
+          </div>
 
-            <div className="left-column">
-                <div className="left-top">Let's start building 🛠️</div>
-                <div className="left-bottom">
-                    <button onClick={() => openEmailApplication('mailto:alecportelli@icloud.com')} className='connectButton'>Connect</button>
-                </div>
-            </div>
-
-            <div className="right-column">
-                <a href={Pdf} target="_blank" rel="noopener noreferrer">
-                    <button className='footerButton hover-underline-animation '>Resume</button>
-                </a>
-
-                <a href="https://github.com/alecdportelli" target="_blank" rel="noopener noreferrer">
-                    <button className='footerButton hover-underline-animation '>GitHub</button>
-                </a>
-
-                <a href="https://www.linkedin.com/in/alec-portelli/" target="_blank" rel="noopener noreferrer">
-                    <button className='footerButton hover-underline-animation '>LinkedIn</button>
-                </a>
-            </div>
-
+          <nav className="footer-links" aria-label="Footer">
+            <Link to="/resume" className="footer-link">
+              Resume
+            </Link>
+            <a
+              href="https://github.com/alec-portelli"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/alec-portelli/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              LinkedIn
+            </a>
+          </nav>
         </div>
 
-        <div>
-            <hr className="horizontal-line" />
+        <div className="footer-bottom">
+          <span className="footer-copyright">© 2027 Alec Portelli</span>
         </div>
-
-        <div className='copyright'>
-            @ 2024 Alec Portelli ⚡ Made with React
-        </div>
+      </div>
     </footer>
   );
-}
+};
 
 export default Footer;

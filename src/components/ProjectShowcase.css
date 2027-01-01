@@ -1,0 +1,130 @@
+.projects-section {
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: 96px 28px 160px;
+  box-sizing: border-box;
+  font-family: "ibm-plex-mono", sans-serif;
+}
+
+.projects-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.projects-heading {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+}
+
+/* Shared Typography (Zero Motion) */
+.card-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+.card-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* === Wide 2-Column Figure Plates (wider than tall) === */
+.grid-plates {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.card-plate {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background-color: var(--surface);
+  border: none;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: background-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.plate-art {
+  padding: 12px 18px 4px;
+}
+
+.plate-body {
+  padding: 12px 24px 22px;
+}
+
+.card-plate:hover .card-title {
+  color: var(--link-hover);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* === Solid Editorial Plate (theme-aware via tokens.js) === */
+.card-solid-blue {
+  background-color: var(--plate-bg);
+  border: none;
+  justify-content: space-between;
+}
+
+.card-solid-blue:hover {
+  background-color: var(--plate-bg-hover);
+  box-shadow: var(--plate-glow);
+  --plate-ink: var(--plate-ink-hover);
+}
+
+.solid-blue-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.solid-blue-art > div {
+  transition: color 0.25s ease;
+}
+
+.solid-blue-footer {
+  padding: 12px 24px 22px;
+}
+
+.card-solid-blue .card-title {
+  color: var(--plate-title);
+  font-size: 20px;
+  letter-spacing: 0.01em;
+}
+
+.card-solid-blue .card-desc {
+  color: var(--plate-desc);
+  transition: color 0.25s ease;
+}
+
+.card-solid-blue:hover .card-title {
+  color: var(--plate-title-hover);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.card-solid-blue:hover .card-desc {
+  color: var(--plate-desc-hover);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .projects-section {
+    padding: 72px 24px 120px;
+  }
+
+  .grid-plates {
+    grid-template-columns: 1fr;
+  }
+}

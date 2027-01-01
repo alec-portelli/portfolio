@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 import './falcon.css';
 
-import Header from '../components/header';
+import Header from '../components/header-main';
 import Footer from '../components/footer';
 
 import FalHeader from '../assets/svg/FalHeader.svg'

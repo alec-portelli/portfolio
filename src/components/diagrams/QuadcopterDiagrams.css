@@ -1,0 +1,188 @@
+.quad-math-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  margin: 34px 0;
+  padding: 6px 0;
+}
+
+.quad-eq-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 2px 0;
+}
+
+.quad-eq-formula {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 9px;
+  font-family: 'Times New Roman', 'STIX Two Math', Georgia, serif;
+  font-size: clamp(18px, 2.2vw, 23px);
+  line-height: 1.38;
+  color: var(--plate-ink);
+  white-space: nowrap;
+}
+
+/* Crisp CSS matrix brackets */
+.q-mat {
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+  gap: 2px 14px;
+  padding: 4px 9px;
+  position: relative;
+  font-style: italic;
+}
+
+.q-mat::before,
+.q-mat::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  border: 1.35px solid currentColor;
+  opacity: 0.78;
+}
+
+.q-mat::before {
+  left: 0;
+  border-right: none;
+  border-radius: 2px 0 0 2px;
+}
+
+.q-mat::after {
+  right: 0;
+  border-left: none;
+  border-radius: 0 2px 2px 0;
+}
+
+.q-mat-3 {
+  grid-template-columns: repeat(3, auto);
+}
+
+.q-vec {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.q-italic {
+  font-style: italic;
+}
+
+.q-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  font-size: 0.86em;
+  line-height: 1.15;
+  margin: 0 2px;
+}
+
+.q-frac-num {
+  padding: 0 4px 2px;
+  border-bottom: 1.15px solid currentColor;
+}
+
+.q-frac-den {
+  padding: 2px 4px 0;
+  font-style: italic;
+}
+
+.q-op {
+  font-style: normal;
+  opacity: 0.75;
+}
+
+.q-dot {
+  position: relative;
+  display: inline-block;
+}
+
+.q-dot::before {
+  content: '·';
+  position: absolute;
+  top: -0.58em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* Forces & Moments open-page groups (borderless, matching Aspen Fossen style) */
+.quad-fm-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  overflow-x: auto;
+}
+
+.quad-fm-divider {
+  width: 64px;
+  height: 1px;
+  background: var(--plate-border);
+  margin: 4px 0;
+}
+
+.quad-fm-rows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Interactive FBD mode pills */
+.quad-fbd-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.quad-fbd-btn {
+  background: var(--plate-bg);
+  border: 1px solid var(--plate-border);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--text);
+  opacity: 0.78;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, opacity 140ms ease, background-color 140ms ease;
+}
+
+.quad-fbd-btn:hover {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.quad-fbd-btn.is-active {
+  opacity: 1;
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--plate-bg));
+}
+
+@media (max-width: 640px) {
+  .quad-eq-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 16px;
+  }
+  .quad-eq-tag {
+    padding-left: 0;
+  }
+  .quad-eq-formula {
+    font-size: 14.5px;
+  }
+}

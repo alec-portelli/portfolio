@@ -1,381 +1,327 @@
-import React from 'react';
-
-import './tbz.css';
-
-import Header from '../components/header';
+import React, { useEffect } from 'react';
+import Header from '../components/header-main';
+import HeroTrailblazer from '../components/HeroTrailblazer';
 import Footer from '../components/footer';
-
-import TBZ from '../assets/svg/TbzHeader_1.svg'
-import UnityVD from '../assets/svg/UnityVennDiagram.svg'
-import TBZArch from '../assets/svg/TBZArch.svg'
-import QuadTreeTBZ from '../assets/svg/QuadTree.svg'
-import MapTileTBZ from '../assets/svg/MapTile.svg'
-import JsonOutput from '../assets/svg/JSONOutput.svg'
-import RadVelo from '../assets/svg/RadVelo.svg'
-import FinalCalc from '../assets/svg/FinalCalc.svg'
-import UIProto from '../assets/svg/UIProto.svg'
-import MVC from "../assets/svg/MVC.svg"
-import HardwareIF from  "../assets/svg/HardwareIF.svg"
-
-import { useEffect } from "react";
+import {
+  UnityVennDiagram,
+  TrailblazerArchDiagram,
+  QuadTreeDiagram,
+  MapTileExtrusionDiagram,
+  RfJsonPipelineDiagram,
+  RadialVelocityDiagram,
+  RfFinalCalcDiagram,
+  HardwareInterfaceDiagram,
+  TrailblazerMvcDiagram,
+} from '../components/diagrams/TrailblazerDiagrams';
+import './aspen.css';
 
 const Trailblazer = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
-    useEffect(() => {
-        window.scrollTo(0, 0);
-      }, []); 
+  return (
+    <div className="project-page tbz-page">
+      <Header />
 
-    return (
-        <div>
-            <Header />
+      <article className="project-article">
+        <header className="project-hero">
+          <h1 className="project-title">Trailblazer</h1>
+          <p className="project-subtitle">
+            A 3D electronic warfare sandbox built for scenario design, radio emulation,
+            and RF simulation.
+          </p>
 
-            <div className='center main-title'>
-                Trailblazer
-            </div>
+          <div className="project-hero-model">
+            <HeroTrailblazer width={720} height={440} />
+          </div>
 
-            <div className='center secondary-title'>
-                A 3D electronic warfare sandbox built for scenario design, radio emulation, and RF simulation
-            </div>
+          <div className="project-note">
+            <code className="project-note-tag">#NOTE</code>
+            <span>
+              This case study goes over the high-level engineering concepts of the
+              project. I am sharing what I was cleared to share.
+            </span>
+          </div>
+        </header>
 
-            <div className='TbzHeader'>
-                <img src={TBZ} />
-            </div>
+        <section className="project-section">
+          <h2 className="project-h2">Background</h2>
+          <p>
+            Many current electronic warfare (EW), radio frequency (RF), and signal
+            propagation software packages lack all the tools needed to properly interface
+            with hardware.
+          </p>
+          <p>
+            Many RF engineers have to travel to test events, hire pilots and antenna
+            operators, and spend lots of time and money because their software is
+            inadequate.
+          </p>
+          <p>
+            It is also very common to see these software suites suffer from poor UI
+            design, no 3D graphics, and weak rendering capabilities. This hinders
+            engineers from effectively visualizing and interpreting complex
+            electromagnetic scenarios and data.
+          </p>
+          <p>
+            There is a clear need to build an all-inclusive software package for RF
+            engineers.
+          </p>
+        </section>
 
-            <div className='body-par'>
-                #NOTE: This case study goes over the high level engineering concepts of the project. I am sharing what I was told I could share.
-            </div>
+        <section className="project-section">
+          <h2 className="project-h2">Starting Trailblazer</h2>
+          <p>
+            At the beginning of 2023, I was asked to help design and develop a software
+            suite that can interface with a state-of-the-art channel emulator.
+          </p>
+          <p>
+            I had previous experience with Unity and RF simulation from a prior project,
+            so it was a natural fit.
+          </p>
+          <p>
+            The project vision was clear. The project lead needed software where users
+            can:
+          </p>
+          <ul className="project-list">
+            <li>Simulate RF physics.</li>
+            <li>Use path planning to design and build custom scenarios.</li>
+            <li>Import scenarios from other tools.</li>
+            <li>Use an intuitive UI to easily complete complex tasks.</li>
+            <li>Visualize everything in 3D.</li>
+          </ul>
+          <p style={{ marginTop: '18px' }}>
+            Due to its focus on path planning and being the first software of its kind at
+            MITRE, we decided to name the tool Trailblazer.
+          </p>
+        </section>
 
-            <div className='body-par-title-tbz'>
-                Background 
-            </div>
-            <div className='body-par'>
-                Many current electronic warefare (EW), radio frequency (RF), and signal propogation software packages lack all the tools needed
-                to properly interface with hardware. 
-            </div>
-            <div className='body-par'>
-                Many RF engineers have to travel to test events, hire pilots and antenna operators, and spend 
-                lots of time and money because their software is inadequate. 
-            </div>
-            <div className='body-par'>
-                It is also very common to see these software suites have poor UI design, no 3D graphics, and bad rendering capabilities. This hinders
-                engineers from being able to effectively visualize and interpret complex electromagnetic scenarios and data. 
-            </div>
-            <div className='body-par'>
-                There is a clear need to build all an inclusive software package for RF engineers. 
-            </div>
-            <br></br>
-            <br></br>
+        <section className="project-section">
+          <h2 className="project-h2">Leveraging Game Engine Technology</h2>
+          <p>
+            Game engines offer a powerful set of capabilities. Many of the problems
+            previously mentioned can be solved by using software such as Unity or Unreal
+            because they are optimized for graphics and physics.
+          </p>
+          <p>
+            Furthermore, game engines have rich front-end libraries for UI development,
+            making it straightforward to build applications with a great user experience.
+          </p>
+          <p>
+            We chose Unity because of my familiarity with the tool and the depth of
+            resources and community support it offers.
+          </p>
+          <UnityVennDiagram />
+        </section>
 
+        <section className="project-section">
+          <h2 className="project-h2">Designing The Software Architecture</h2>
+          <p>
+            Before writing a single line of code, I met with potential end users to figure
+            out exactly what features Trailblazer needed to support:
+          </p>
+          <ul className="project-list">
+            <li>3D Terrain Engine</li>
+            <li>Database / File I/O</li>
+            <li>RF Physics Library</li>
+            <li>Interfaces to Hardware</li>
+          </ul>
+          <p style={{ marginTop: '18px' }}>
+            After determining what had to be built, I started designing the software
+            architecture. I collaborated with senior engineers to come up with a design
+            that is easy to develop, flexible, and scalable.
+          </p>
+          <TrailblazerArchDiagram />
+          <p>
+            The focus of the architecture is to bring several decoupled data sources into
+            the simulation hub where all visuals and interactions take place. Many games
+            and simulation packages have tightly coupled monolithic architectures that do
+            not scale. Keeping all data sources modular ensures components can be swapped
+            or extended as needed.
+          </p>
+        </section>
 
-            <div className='body-par-title-tbz'>
-                Starting Trailblazer
-            </div>
-            <div className='body-par'>
-                At the beginning of 2023, I was asked to help design and develop a software suite that can interface with a
-                state-of-the-art channel emualator. 
-            </div>
-            <div className='body-par'>
-                I had previous experience with Unity and RF simulation from a previous project, so it was a perfect fit. 
-            </div>
-            <div className='body-par'>
-                The project vision was clear. The project lead needed a software where users can: 
-            </div>
-            <div className='body-par'> <li>Simulate RF physics </li> </div>
-            <div className='body-par'> <li>Use path planning to design and build custom scenarios</li> </div>
-            <div className='body-par'> <li>Import scenarios from other tools</li> </div>
-            <div className='body-par'> <li>Use an intuitive UI to easily complete complex tasks </li> </div>
-            <div className='body-par'> <li>Visualize everything in 3D</li> </div>
-            <div className='body-par'>
-                Due to its focus on path planning and being the first software of its kind at MITRE,
-                we decided to name the tool Trailblazer. 
-            </div>
-            <br></br>
-            <br></br>
+        <section className="project-section">
+          <h2 className="project-h2">3D Terrain Engine</h2>
+          <p>
+            One of the biggest challenges of building Trailblazer was the terrain engine.
+            I worked with a senior engineer to design how the world loads terrain in an
+            optimized way. The first step was to build a quadtree that splits the world
+            into chunks based on where the user is.
+          </p>
+          <QuadTreeDiagram />
+          <p>
+            This is the optimal solution because the highest level of resolution does not
+            need to be loaded for the entire world at once.
+          </p>
+          <p>
+            Each tile location queried through a web request pulls the OpenStreetMap
+            texture and DTED 2 terrain elevation data. The texture is applied to the tile
+            and extruded from the DTED 2 height map to build the 3D terrain.
+          </p>
+          <MapTileExtrusionDiagram />
+        </section>
 
+        <section className="project-section">
+          <h2 className="project-h2">RF Physics Library</h2>
+          <p>
+            The core component of Trailblazer is the RF physics simulation. When a user
+            designs a scenario with platforms and antennas, Trailblazer runs the math and
+            exports a JSON file containing all RF kinematic values at each time step. The
+            JSON is then fed into the channel emulator to bring hardware into the loop.
+          </p>
+          <RfJsonPipelineDiagram />
+          <p>
+            To compute the simulation, the waypoints, platform velocity at each waypoint,
+            and sampling frequency are passed into the RF physics factory, powered by the
+            &lsquo;TrailblazerMath&rsquo; DLL.
+          </p>
+          <p>
+            Because the waypoints, velocities, and sampling frequency are known, the
+            simulator interpolates position over time. These positions and velocities are
+            then used to calculate radial velocity for the antenna simulations.
+          </p>
+          <RadialVelocityDiagram />
+          <p>
+            Based on antenna parameters such as frequency, TX or RX role, and antenna
+            pattern, the free-space path loss and Doppler shift can finally be computed.
+          </p>
+          <RfFinalCalcDiagram />
+          <p>
+            This gives the user all the necessary values to feed directly into the channel
+            emulator for hardware-in-the-loop emulation.
+          </p>
+        </section>
 
-            <div className='body-par-title-tbz'>
-                Leveraging Game Engine Technology  
-            </div>
-            <div className='body-par'>
-                Game engines offer a powerful set of capabilities. Many of the problems previously mentioned can be solved by using software
-                such as Unity or Unreal because they are optimized for graphics and physics. 
-            </div>
-            <div className='body-par'>
-                Furthermore, game engines have large front end libraries for UI development, making it easy to build applications that
-                have a great user experience. 
-            </div>
-            <div className='body-par'>
-                We chose Unity because of my familiarity with the tool and because of all the resources and community forums
-                it has to offer. 
-            </div>
-            <div className='UnityVD'>
-                <img src={UnityVD} />
-            </div>
-            <br></br>
-            <br></br>
+        <section className="project-section">
+          <h2 className="project-h2">RF Physics Unit Testing</h2>
+          <p>
+            If the physics are not accurate, the entire application is useless. To ensure
+            high accuracy, I used Unity&apos;s built-in unit test framework to build a
+            CI/CD pipeline linked directly to the TrailblazerMath DLL.
+          </p>
+          <p>
+            Whenever changes are made to the DLL, the unit tests automatically run and
+            report results, letting the team immediately catch when and why any physics
+            calculation regresses.
+          </p>
+        </section>
 
+        <section className="project-section">
+          <h2 className="project-h2">SQLite Database</h2>
+          <p>
+            Trailblazer gave me the opportunity to dive deep into database design. SQLite
+            was the database of choice because it is lightweight and serverless.
+          </p>
+          <p>
+            Designing the schema was tricky because it had to be flexible and scalable at
+            the same time. Because Trailblazer supports so many evolving components, a
+            relational database made it straightforward to add and remove parts from the
+            simulation environment.
+          </p>
+          <p>
+            I used a DAO (Data Access Object) pattern to provide a clean interface to the
+            controller in our MVC design, paired with an OOP inheritance hierarchy so the
+            data layer stays maintainable, readable, and decoupled from the rest of the
+            codebase.
+          </p>
+        </section>
 
-            <div className='body-par-title-tbz'>
-                Designing The Software Architecture 
-            </div>
-            <div className='body-par'>
-                Before writing a single line of code, I had a lot of meetings with potential end users to figure out exactly what features Trailblazer
-                needed to support:
-            </div>
-            <div className='body-par'> <li>3D Terrain Engine</li> </div>
-            <div className='body-par'> <li>Database / FileIO</li> </div>
-            <div className='body-par'> <li>RF Physics Library</li> </div>
-            <div className='body-par'> <li>Interfaces to hardware</li> </div>
-            <div className='body-par'>
-                After determining what had to be built, I then started to design the software architecture. I collaborated with some senior
-                engineers to come up with a design that is easy to develop, but more importantly, flexible and scalable. 
-            </div>
-            <div className='TBZArch'>
-                <img src={TBZArch} />
-            </div>
-            <br></br>
-            <br></br>
-            <div className='body-par'>
-                The focus of the architecture is to have several decoupled data sources be brought into the simulation hub where all the visuals
-                and interactions take place. Many games and simulation packages have tightly coupled monolithic architectures which are
-                not designed to scale. The current design keeps all the different data sources modular so they can be changed when needed. 
-            </div>
+        <section className="project-section">
+          <h2 className="project-h2">Interfaces To Hardware</h2>
+          <p>
+            Trailblazer interfaces with hardware, such as a channel emulator, through the
+            generated JSON file.
+          </p>
+          <p>
+            I wrote code that automatically uploads the generated JSON to the Linux
+            machine connected to the hardware, along with <code>.sh</code> launch scripts
+            that ingest the JSON and activate the channel emulator to run the scenario
+            with hardware-in-the-loop.
+          </p>
+          <HardwareInterfaceDiagram />
+        </section>
 
+        <section className="project-section">
+          <h2 className="project-h2">Front End Development</h2>
+          <p>
+            Once the foundation of Trailblazer was built, the next step was adding a
+            polished UI. I collaborated with end users on their workflows and designed a
+            wireframe tailored to RF scenario building.
+          </p>
+          <p>
+            The cylinders represent vehicles in the simulation housing antennas. Operators
+            can track live state through the side panels and add or edit paths, vehicles,
+            and antennas directly.
+          </p>
+          <p>
+            I built the front end from scratch using Unity&apos;s UI API to create a
+            reusable Trailblazer UI component library — accelerating development, making
+            testing straightforward, and connecting cleanly to the MVC layer that talks to
+            the physics module and database.
+          </p>
+          <TrailblazerMvcDiagram />
+        </section>
 
-            <div className='body-par-title-tbz'>
-                3D Terrain Engine 
-            </div>
-            <div className='body-par'>
-                One of the biggest challenges of building Trailblazer was the terrain engine. I worked with a senior engineer
-                to design how the world loads terrain in an optimized way. The first step was to build a quadtree that splits
-                the world into chunks based on where the user is.
-            </div>
-            <div className='QuadTreeTBZ'>
-                <img src={QuadTreeTBZ} />
-            </div>
-            <br></br>
-            <div className='body-par'>
-                This is the optimal solution because the highest level of resolution doesn't need to be loaded for the entire world. 
-            </div>
-            <div className='body-par'>
-                Each tile location that is queried through a web request gets the Open Street Map texture and DTED 2 terrain information. 
-                The texture is applied to the tile and then extruded based off the DTED 2 height map to build the terrain. 
-            </div>
-            <div className='MapTile'>
-                <img src={MapTileTBZ} />
-            </div>
-            <br></br>
-            <br></br>
+        <section className="project-section">
+          <h2 className="project-h2">Leadership Opportunities</h2>
+          <p>
+            Working on Trailblazer exposed me to much more than engineering work:
+          </p>
+          <ul className="project-list">
+            <li>Performed multiple demos to RF / EW department chief engineers.</li>
+            <li>
+              Gave a live tech talk to over 50 RF engineers explaining the software and
+              its capabilities.
+            </li>
+            <li>
+              Led live, in-person hardware-in-the-loop demos for U.S. Army and Air Force
+              task leads.
+            </li>
+            <li>
+              Managed, mentored, and collaborated with two other software engineers to
+              build the terrain engine.
+            </li>
+          </ul>
+        </section>
 
-            <div className='body-par-title-tbz'>
-                RF Physics Library 
-            </div>
-            <div className='body-par'>
-                The key component of Trailblazer is the RF physics simulation. When a user designs a scenario with platforms
-                and antennas, Trailblazer then does all of the math and exports a JSON file with all the RF kinematic
-                values at each time step. The JSON then gets fed into the channel emulator which adds hardware into the loop. 
-            </div>
-            <div className='JSONOutput'>
-                <img src={JsonOutput} />
-            </div>
-            <br></br>
-            <div className='body-par'>
-                To do the math for the simulation, the waypoints, the velocity of the platform at each waypoint, and sampling frequency get passed 
-                into the RF physics factory, which is powered by the 'TrailblazerMath' DLL. 
-            </div>
-            <div className='body-par'>
-                Because the waypoints, velocities, and sampling frequency are known, the simulator interpolates the data to 
-                find position over time. These positions and velocities are then used to calculate radial velocity, which is 
-                needed for the antenna simulations. 
-            </div>
-            <div className='RadVelo'>
-                <img src={RadVelo}></img>
-            </div>
-            <br></br>
-            <div className='body-par'>
-                Based on the antenna parameters such as frequency, TX or RX, and antenna pattern, the free space path loss
-                and the doppler can finally be calculated.
-            </div>
-            <div className='FinalCalc'>
-                <img src={FinalCalc}></img>
-            </div>
-            <div className='body-par'>
-                This gives the user all the necessary values to feed the outputs to
-                the channel emulator for further hardware emulation. 
-            </div>
-            <br></br>
-            <br></br>
+        <section className="project-section">
+          <h2 className="project-h2">Notable Project Outcomes</h2>
+          <p>
+            In a short period of time, my work on Trailblazer made a major impact at
+            MITRE:
+          </p>
+          <ul className="project-list">
+            <li>Deployed software to over 30 RF engineers and counting.</li>
+            <li>Formal software deployment to the NSA.</li>
+            <li>
+              Received over 3 years of continuous project funding from successful demos to
+              senior engineers and sponsors.
+            </li>
+            <li>
+              Cut the time needed to build and simulate scenarios by over 300%, increasing
+              both productivity and accuracy.
+            </li>
+          </ul>
+        </section>
 
+        <section className="project-section">
+          <h2 className="project-h2">Conclusion</h2>
+          <p>
+            Working on Trailblazer fortified my software engineering skills across
+            simulation, unit testing, physics, software architecture,
+            hardware-in-the-loop, and full-stack development.
+          </p>
+          <p>
+            I now know what it takes to take an idea for a complex application, design it,
+            build it, test it, and deploy it into production.
+          </p>
+        </section>
+      </article>
 
-            <div className='body-par-title-tbz'>
-                RF Physics Unit Testing
-            </div>
-            <div className='body-par'>
-                If the physics are not accurate, then the entire application is completely useless. To ensure extremely high levels
-                of accuracy, I used Unity's built in unit test framework to a build a CI/CD pipeline and linked it to the TrailblazerMath DLL.
-            </div>
-            <div className='body-par'>
-                This is a very important feature because whenever we make any changes to the DLL, the unit tests automatically run and return
-                results on the tests. This allows the developers on the team to keep track of when and why the physics break. 
-            </div>
-            <br></br>
-            <br></br>
-
-
-            <div className='body-par-title-tbz'>
-                SQLite Database
-            </div>
-            <div className='body-par'>
-                Trailblazer gave the the opportunity to learn more about building databases. SQLite was the database of choice because
-                it is lightweight and serverless. 
-            </div>
-            <div className='body-par'>
-                Designing the database was tricky because it had to be flexible and scalabale at the same time. Trailblazer is
-                always evolving, so the database had to be able to adapt to constant change. 
-            </div>
-            <div className='body-par'>
-                Because of how many different components Trailblazer has to support, a relational database was the best option. 
-                This allows to easily add and remove different parts from the simulation environment. 
-            </div>
-            <div className='body-par'>
-                I used a DAO (data access operator) design pattern to provide an interface to the controller in the MVC design. 
-            </div>
-            <div className='body-par'>
-                By using OOP, I designed and built an inheritence structure to make sure the code was as maintainable and readable as possible.  
-            </div>
-            <div className='body-par'>
-                This made the database easy to access from other parts of the code and all of the functionality was encapsulated and decoupled
-                from other parts of the code base. 
-            </div>
-            <br></br>
-            <br></br>
-
-            <div className='body-par-title-tbz'>
-                Interfaces To Hardware
-            </div>
-            <div className='body-par'>
-                Trailblazer can interface with hardware, such as a channel emulator, through generated the JSON file.
-            </div>
-            <div className='body-par'>
-                I wrote code that allows Trailblazer to automatically upload the generated JSON to the Linux machine that 
-                talks to the hardware.
-            </div>
-            <div className='body-par'>
-                I then developed .sh launch files that take the JSON on the Linux machine and activates the hardware. The
-                JSON gets passed in and runs the simulation with hardware-in-the-loop. 
-            </div>
-            <div className='HardwareIF'>
-                <img src={HardwareIF} />
-            </div>
-            <br></br>
-            <br></br>
-
-
-            <div className='body-par-title-tbz'>
-                Front End Development
-            </div>
-            <div className='body-par'>
-                Once the foundation of Trailblazer had been built, the last step was to add a polished UI. I have experience 
-                with UI design, so I talked to end users on what they wanted and came up with a wireframe. 
-            </div>
-            <div className='body-par'>
-                While I cannot currently show the fully built designs, here is a mock of what the UI looks like:
-            </div>
-            <div className='UIProto'>
-                <img src={UIProto}></img>
-            </div>
-            <br></br>
-            <br></br>
-            <div className='body-par'>
-                The cylinders represent the vehicles in the simulation which house the antennas. The user can keep track of 
-                what is going on through the side panels and add/edit the path, vehicles, or the antennas. 
-            </div>
-            <div className='body-par'>
-                After the UI design was finalized, I built the front end from scratch. I used Unity's built in UI API
-                to develop a Trailblazer UI library that had reusable components. 
-            </div>
-            <div className='body-par'>
-                Building a library really accelerated UI development and made sure the front end was easy to test and find
-                any sort of bugs. 
-            </div>
-            <div className='body-par'>
-                It also ensured that I could connect the front end easily to the model view controller which then talks
-                to all the backend code, such as the physics module and the database. 
-            </div>
-            <div className='MVC'>
-                <img src={MVC}></img>
-            </div>
-            <br></br>
-            <br></br>
-
-            <div className='center-title-tbz-original'>
-                Leadership Opportunities 
-            </div>
-            <div className='body-par'>
-                Working on Trailblazer has exposed me to more than just exciting engineering work: 
-            </div>
-            <div class="styled-list">
-                Performed multiple demos to RF / EW department chief engineers 
-                <br></br>
-                <br></br>
-
-                Gave a live tech talk to over 50 RF engineers explaining the software and its capabilities
-                <br></br>
-                <br></br>
-
-                Led live, in-person demos with hardware in-the-loop to US Army and Airforce task leads 
-                <br></br>
-                <br></br>
-
-                Managed, mentored, and collaborated with two other software engineers to build the terrain engine 
-            </div>
-            <br></br>
-            <br></br>
-
-            <div className='center-title-tbz-original'>
-                Notable Project Outcomes
-            </div>
-            <div className='body-par'>
-                In just a short period of time, my work on Trailblazer has made a positive impact at MITRE:
-            </div>
-            <div class="styled-list">
-                Deployed software to over 30 RF engineers and counting 
-                <br></br>
-                <br></br>
-
-                Formal software deployment to the NSA 
-                <br></br>
-                <br></br>
-
-                Recieved over 3 years of continuous project funding due to very successful demos to high ranking engineers and sponsors
-                <br></br>
-                <br></br>
-
-                Time needed to build and simulate scenarios decreased by over 300%, increasing productivity and accuracy
-                <br></br>
-                <br></br>
-            </div>
-            <br></br>
-            <br></br>
-
-            <div className='body-par-title-tbz'>
-                Conclusion
-            </div>
-            <div className='body-par'>
-                Working on Trailblazer has fortified my software engineering skills. I have been able to get real world experience with simulation, unit testing,
-                physics, software architecture, hardware in-the-loop, and full stack development.
-            </div>
-            <div className='body-par'>
-                I now know what it takes to have an idea
-                for a complex application, design it, build it, test it, and then deploy.
-            </div>
-            <div className='body-par'>
-                I look forward bringing more ideas like Trailblazer to life in the future. 
-            </div>
-
-            <Footer />
-        </div>
-    );
+      <Footer />
+    </div>
+  );
 };
 
 export default Trailblazer;
