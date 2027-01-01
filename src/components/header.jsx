@@ -13,12 +13,14 @@ const Header = () => {
   return (
     <header className="header">
       <div className="section button-container">
-      
+        <Link to={`/`}>
+          <button className="hover-underline-animation header-button">Alec Portelli</button>
+        </Link>
       </div>
 
       <div className="section button-container"> 
-        <Link to={`/`}>
-          <button className="hover-underline-animation header-button middle-button">Work</button>
+        <Link to={`/#projects`}>
+          <button className="hover-underline-animation header-button middle-button">Projects</button>
         </Link>
 
         <Link to={`/about`}>

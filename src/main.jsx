@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
+import { ThemeProvider } from './theme/ThemeContext';
 
 import App from './App';
 
@@ -13,6 +14,7 @@ import Robokin from './pages/robokin';
 import AI4Robot from './pages/ai4robot';
 
 import About from './pages/about';
+import Resume from './pages/resume';
 
 import {
   createBrowserRouter,
@@ -56,12 +58,18 @@ const router = createBrowserRouter([
   {
     path:"about",
     element:<About/>
+  },
+  {
+    path:"resume",
+    element:<Resume/>
   }
 ]);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <RouterProvider router={router} />
+    <ThemeProvider>
+      <RouterProvider router={router} />
+    </ThemeProvider>
   </React.StrictMode>
 );
